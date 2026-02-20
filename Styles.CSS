@@ -1,0 +1,29 @@
+
+
+body{
+background-color: aqua
+
+}
+
+h1{
+color: blue;
+margin-left: 20px;
+}
+
+.webectack{
+    background-color: brown;
+    color: chartreuse;
+    border: 2px solid black;
+    margin: 20px;
+    padding: 20px;
+
+}
+
+.Education{
+background-color: burlywood;  
+color: green;
+border: 40px solid grey;
+margin: 30px;
+padding: 25px;
+text-align: right;
+}
