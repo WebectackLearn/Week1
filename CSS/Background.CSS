@@ -1,0 +1,105 @@
+/*Make the page green*/
+body {
+ 
+  /*background image*/
+
+  background-image: url("https://www.w3schools.com/css/img_lights.jpg");
+  /* Background-repeat */
+ background-repeat: no-repeat;
+ /*position the image*/
+ background-position: right top;
+
+    /*Attachment*/
+    background-attachment:fixed;
+   
+    /*Make the attachment scroll with the page*/
+    background-attachment: scroll;
+}
+
+/*Give different colors to h1 & p*/
+h1 {
+  background-color: white;
+  opacity: 0.5;
+}
+p {
+  background-color: yellow;
+
+}
+.icons{
+  text-shadow: blue 2px 2px 4px;
+  text-indent: 50px;
+}
+.fa{
+text-align: start;
+}
+header{
+    background-color: black;
+    color: white;
+    padding: 20px;
+}
+
+/*links*/
+a{
+    color: pink;
+    background-color: aqua;
+    font-weight: bold;
+}
+
+/*unvisited link*/
+a:link{
+    color: blueviolet;
+    background-color: blueviolet;
+    opacity: 0.5;
+}
+/*visited link*/
+a:visited{
+    color: brown;
+    background-color: brown;
+    opacity: 0.5;
+}
+a:hover{
+    color: yellow;
+    background-color: yellow;
+    opacity: 0.5;
+    cursor: crosshair;
+}
+a:active{
+    color: green;
+    background-color: green;
+    opacity: 0.5;
+}
+
+/*opacity*/
+
+
+img {
+    opacity: 0.5;
+}
+
+img:hover {
+    opacity: 1;
+}
+
+a:link, a:visited{
+background-color: blue;
+color: brown;
+padding: 14px 25px;
+text-align: center;
+text-decoration: none;
+display: inline-block;
+
+}
+
+  /*make the image to ne transperent upon hover*/
+  img:hover {
+    opacity: 90;
+  }
+
+i{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif ;
+    text-align: center;
+
+}
+.fas.fa-heart{
+    color: red;
+}

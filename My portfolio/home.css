@@ -1,0 +1,70 @@
+.box1{
+    background-color: lightblue;
+    color: black;
+    border-style: dotted;
+    margin: 10px;
+    padding: 10px;
+
+}
+.box2{
+    background-color: rgb(220, 245, 241);
+    color: black;
+    border: 2px solid rgb(0, 0, 0);
+    margin: 20px;
+    padding: 20px;
+}
+h1{
+    font-style: italic;
+     color: brown;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+h3{
+font-style: italic;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+p{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-style: italic;
+
+}
+.box3{
+    background-color: lightblue;
+    color: black;
+    border-style: dotted;
+    margin: 20px;
+    padding: 20px;
+    width: 30px;
+    height: 30px;
+    text-align: right;
+
+}
+div{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-style: italic;
+    color: lavender;
+    font-size: small;
+}
+body{
+        background-image: url(Bhembe\ Cleanings.png);
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: 30% 30%;
+        background-repeat: no-repeat;
+        color: brown;
+    }
+
+    h1,h2,h3,p{
+    text-align: middle;
+    color: midnightblue;
+    }
+.fas.fa-tittle{
+    text-align: start;
+    color: blue;
+    font-size: large;
+
+}
+nav a{
+    color: blue;
+    text-align: end;
+    font-family: 'Courier New', Courier, monospace;
+}

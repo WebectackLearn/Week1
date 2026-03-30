@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    
+    <body>
+        <style>
+           body{
+        background-image: url(Bhembe\ Cleanings.png);
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: 30% 30%;
+        background-repeat: no-repeat;
+        color: black;
+           }
+           form{
+                background-color: lightblue;
+                padding: 20px;
+                border: 2px solid black;
+                width: 500px;
+                position: center;
+                opacity: 0.9px;
+            
+            }
+            div.Application form{
+                display: flexbox;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                align-items: center;
+
+            }
+        
+            input{
+                width: 100%;
+                background: lightyellow;
+                position: center;
+            }
+            
+            button{
+                background: lightgreen;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                border: 5px solid black;
+                position: center;
+            }
+            
+        </style>
+        
+        <div class="Application form">
+            <form action="https://mail.google.com/&quot; method="post">
+                <h2>Application form</h2>
+                <label for="Name">Name</label>
+                <input type="text" id="name" name="name"><br>
+
+                <label for="Surname">Surname</label>
+                <input type="Surname" id="Surname" name="Surnmae"><br>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"><br>
+
+                <label for="Service required">Service required</label>
+                <input type="text" id="service" name="service"><br>
+
+                <label for="message">Description</label><br>
+                <textarea id="message" name="message" rows="2" cols="5"></textarea><br>
+
+                <button type="submit">Submit</button>
+                
+
+            </form>
+            
+        </div>
+
+        <script src="email.js">
+            //making the send button alert the user that their application has been submitted to email address of lesegomashegwane1@gmail.com
+        </script>
+    </body>
+</html>

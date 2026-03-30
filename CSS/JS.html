@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lesson for Beginners</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ddd;
+            overflow: auto;
+        }
+        .output {
+            background: #e0f7fa;
+            padding: 10px;
+            border: 1px solid #00bcd4;
+            margin-top: 10px;
+        }
+        button {
+            margin: 10px 0;
+            padding: 5px 10px;
+        }
+        .custom-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            padding: 20px;
+            border: 2px solid #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .custom-alert.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>What is JavaScript?</h1>
+    <p>JavaScript is a programming language that runs in your web browser (like Chrome, Firefox, or Edge). It was created in 1995 by Brendan Eich while he was working at Netscape, and it's now one of the most popular languages in the world. Unlike HTML (which structures web pages) or CSS (which styles them), JavaScript adds interactivity and behavior to websites.</p>
+    <p><strong>Key Fact:</strong> JavaScript is a "scripting language," which means you write code (called scripts) that the browser interprets and runs without needing to compile it first (unlike languages like Java or C++).</p>
+    <p><strong>Where It Runs:</strong> Mostly on the client-side (in the user's browser), but it can also run on servers with tools like Node.js.</p>
+    <p><strong>Why It's Called JavaScript:</strong> It was originally named "Mocha," then "LiveScript," and finally "JavaScript" to ride the popularity of Java at the time—but it's not related to Java at all!</p>
+    <p>In simple terms, think of a website as a house: HTML is the frame, CSS is the paint and furniture, and JavaScript is the electricity that makes lights turn on, doors open automatically, or alerts you when something happens.</p>
+
+    <h1>What is JavaScript Used For?</h1>
+    <p>JavaScript is everywhere on the web and beyond. Here's what it's commonly used for:</p>
+    <ul>
+        <li><strong>Making Websites Interactive:</strong> It handles user actions like clicking buttons, filling forms, or scrolling. For example, when you like a post on social media, JavaScript updates the count without reloading the page.</li>
+        <li><strong>Building Web Apps:</strong> Tools like React, Angular, or Vue.js (which are built on JavaScript) create complex apps like Netflix, Google Maps, or online games.</li>
+        <li><strong>Server-Side Development:</strong> With Node.js, JavaScript runs on servers to handle backend tasks like databases, APIs, or file management.</li>
+        <li><strong>Mobile Apps:</strong> Frameworks like React Native let you build apps for iOS and Android using JavaScript.</li>
+        <li><strong>Games and Animations:</strong> It powers browser games (e.g., using Canvas or WebGL) and animations (like the CSS transforms we played with earlier, but enhanced with JS).</li>
+        <li><strong>Data Manipulation:</strong> Fetching data from servers (e.g., weather APIs), calculating things, or validating forms (e.g., checking if an email is valid).</li>
+        <li><strong>Automation and More:</strong> Even outside the web, like scripting in tools (e.g., Adobe apps) or IoT devices.</li>
+    </ul>
+    <p>JavaScript is versatile because it's lightweight, fast, and supported by all modern browsers. Fun fact: Over 98% of websites use JavaScript!</p>
+
+    <h1>Examples of JavaScript in Action</h1>
+    <p>Let's look at some simple examples. To run these, you can create an HTML file (like the ones we've been working with), add a &lt;script&gt; tag, and open it in your browser. Below, each example is shown as code, with explanations, and where possible, a live demo or visible output on the page (instead of just console or alerts).</p>
+    <p><strong>Note:</strong> Browser alerts can block the page until you click OK, which might make it seem like you "can't see anything" after the popup (the page is still there, but paused). We've disabled auto-alerts and switched to a custom on-page alert (a simple modal div) for better usability. This shows the message without blocking the browser.</p>
+
+    <h2>Example 1: Basic Message (Showing an On-Page Message)</h2>
+    <p>This shows a message on the page instead of a blocking popup. We've replaced alert() with a custom function to display it visibly without issues.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;div id="message" style="display:none; background:#fff; padding:20px; border:2px solid #333;"&gt;&lt;/div&gt;
+    &lt;script&gt;
+        // This is a comment in JavaScript – lines starting with // are ignored.
+        function showMessage(text) {
+            document.getElementById('message').innerText = text;
+            document.getElementById('message').style.display = 'block';
+        }
+        // Call it: showMessage("Hello, World! Welcome to JavaScript!");
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p><strong>Explanation:</strong> Instead of alert(), we use a custom function to show text in a div. This doesn't block the page.</p>
+    <p><strong>What Happens:</strong> The message appears on the page without a popup.</p>
+    <p><strong>Live Demo:</strong> Click the button below to see the message.</p>
+    <button onclick="showCustomAlert('Hello, World! Welcome to JavaScript!')">Trigger Message</button>
+
+    <h2>Example 2: Variables and Math (Storing and Calculating Data)</h2>
+    <p>JavaScript uses variables to store information. We'll display the output on the page instead of just the console.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;script&gt;
+        // Declare variables with 'let' (modern way) or 'var' (older way).
+        let name = "Alice";  // A string variable.
+        let age = 25;        // A number variable.
+        let newAge = age + 5;  // Math: Add 5 to age.
+
+        // Output to the browser console (press F12 to see it).
+        console.log("Name: " + name);  // Concatenates (joins) string and variable.
+        console.log("In 5 years, age will be: " + newAge);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p><strong>Explanation:</strong><br>
+    - let declares a variable (like a box to store data).<br>
+    - Data types: Strings (text in quotes), Numbers (no quotes), Booleans (true/false).<br>
+    - console.log() prints to the browser's console for debugging.<br>
+    - Operators: + for addition (or joining strings), -, *, / for math.</p>
+    <p><strong>What Happens:</strong> In the console, you'll see: "Name: Alice" and "In 5 years, age will be: 30".</p>
+    <p><strong>Visible Output on Page:</strong></p>
+    <div id="example2-output" class="output"></div>
+    <script>
+        // Run the code and display on page
+        let name = "Alice";
+        let age = 25;
+        let newAge = age + 5;
+        document.getElementById('example2-output').innerHTML = "Name: " + name + "<br>In 5 years, age will be: " + newAge;
+    </script>
+
+    <h2>Example 3: Functions and Buttons (Interactivity)</h2>
+    <p>This creates a button that changes text when clicked. This is already visible on the page.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;h1 id="demo"&gt;Click the button!&lt;/h1&gt;
+    &lt;button onclick="changeText()"&gt;Click Me&lt;/button&gt;
+
+    &lt;script&gt;
+        // Define a function (reusable code block).
+        function changeText() {
+            // Get an element by ID and change its content.
+            document.getElementById("demo").innerHTML = "You clicked the button! JavaScript works!";
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p><strong>Explanation:</strong><br>
+    - function creates a reusable block of code.<br>
+    - document.getElementById() finds an HTML element.<br>
+    - innerHTML changes the content inside it.<br>
+    - onclick is an event that runs the function when clicked.</p>
+    <p><strong>What Happens:</strong> Clicking the button updates the heading text.</p>
+    <p><strong>Live Demo:</strong></p>
+    <h3 id="demo3">Click the button!</h3>
+    <button onclick="changeText3()">Click Me</button>
+    <script>
+        function changeText3() {
+            document.getElementById("demo3").innerHTML = "You clicked the button! JavaScript works!";
+        }
+    </script>
+
+    <h2>Example 4: Conditionals (If-Else Decisions)</h2>
+    <p>Check if a number is even or odd. We'll display the output on the page.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;script&gt;
+        let number = 10;
+        if (number % 2 === 0) {  // % is modulo (remainder), === checks equality.
+            console.log("Even number!");
+        } else {
+            console.log("Odd number!");
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p><strong>Explanation:</strong><br>
+    - if checks a condition (true/false). % gives remainder. === is strict equality.</p>
+    <p><strong>What Happens:</strong> Logs "Even number!" to console.</p>
+    <p><strong>Visible Output on Page:</strong></p>
+    <div id="example4-output" class="output"></div>
+    <script>
+        // Run the code and display on page
+        let number = 10;
+        let result4 = (number % 2 === 0) ? "Even number!" : "Odd number!";
+        document.getElementById('example4-output').innerHTML = result4;
+    </script>
+
+    <p>These are basic building blocks. JavaScript has loops (for repeating code), arrays (lists of data), objects (key-value data), and more advanced stuff like promises for handling async tasks (e.g., fetching data from the internet).</p>
+
+    <!-- Custom Alert Modal -->
+    <div id="custom-alert" class="custom-alert">
+        <p id="alert-text"></p>
+        <button onclick="hideCustomAlert()">OK</button>
+    </div>
+
+    <script>
+        function showCustomAlert(text) {
+            document.getElementById('alert-text').innerText = text;
+            document.getElementById('custom-alert').classList.add('visible');
+        }
+        function hideCustomAlert() {
+            document.getElementById('custom-alert').classList.remove('visible');
+        }
+    </script>
+
+</body>
+</html>

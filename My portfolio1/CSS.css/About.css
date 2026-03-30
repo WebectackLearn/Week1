@@ -1,0 +1,27 @@
+
+          .box1{
+    background-color: rgba(63, 60, 60, 0.027);
+    color: white;
+    border-style: dotted;
+    margin: 60px;
+    padding: 20px;
+    width: 580px;
+    height: 30px;
+    text-align: right;
+
+}
+
+nav a{
+  color: white;  
+  text-align: end;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.fas.fa-image{
+    color: white;
+    text-align: right;
+    margin: 60px;
+    font-size: larger;
+    
+}
+  
+

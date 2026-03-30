@@ -1,0 +1,44 @@
+/*Lesego's profile*/
+ ol{
+    color: aqua;
+    margin: 40px;
+}
+li{
+    list-style-type: circle;
+    padding: 40px;
+    color: bisque;
+}
+h1,h2,p{
+    color: white;
+    margin: 30px;
+}
+
+
+
+.box1{
+    background-color: rgba(63, 60, 60, 0.027);
+    color: white;
+    border-style: dotted;
+    margin: 60px;
+    padding: 20px;
+    width: 580px;
+    height: 30px;
+    text-align: right;
+
+}
+
+nav a{
+  color: white;  
+  text-align: end;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: large;
+}
+.fas.fa-tittle{
+    color: white;
+    text-align: right;
+    margin: 60px;
+    font-size: larger;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    
+}
+

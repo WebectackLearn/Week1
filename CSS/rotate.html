@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D and 3D CSS Transforms Tutorial</title>
+    <style>
+        /* General styling for the page - this centers content and sets a basic layout. */
+        /* Comments: CSS styles are applied to HTML elements. Here, we're using class selectors like .two_d_rotation to target specific divs. */
+        /* On the web, CSS is parsed by the browser's rendering engine (e.g., Blink in Chrome, Gecko in Firefox) to apply visual rules. */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center; /* Centers text and inline elements. */
+        }
+
+        /* Styling for example containers - these are divs that hold our transform examples. */
+        /* Comments: We're using flexbox (display: flex) to center child elements horizontally and vertically. */
+        /* Flexbox is a CSS layout module that makes it easy to design flexible responsive layout structures without using float or positioning. */
+        .example-container {
+            display: flex;
+            justify-content: center; /* Centers horizontally. */
+            align-items: center; /* Centers vertically. */
+            margin: 20px auto; /* Adds space around and centers the container. */
+            width: 200px; /* Fixed width for consistency. */
+            height: 200px; /* Fixed height. */
+            border: 1px solid #ccc; /* Light border to visualize the container. */
+            perspective: 1000px; /* For 3D transforms, this sets the perspective depth. Without it, 3D effects look flat. */
+            /* Comments: Perspective property defines how far the object is away from the user. Higher values = less extreme 3D effect. */
+            /* Values: Can be in px (e.g., 500px) or none (default, no perspective). */
+        }
+
+        /* Base styling for the transformable elements (the boxes we'll rotate, scale, etc.). */
+        /* Comments: This is the default state before any hover or transform. */
+        .transform-box {
+            width: 100px; /* Width of the box. */
+            height: 100px; /* Height of the box. */
+            background-color: lightblue; /* Default background color. */
+            transition: transform 0.5s ease, background-color 0.5s ease; /* Smooth transition for transforms and color changes. */
+            /* Comments: The transition property allows smooth changes over time. Syntax: property duration timing-function delay. */
+            /* Properties: transform (for rotations, etc.), background-color (for color changes). */
+            /* Values: Duration in s (seconds) or ms (milliseconds), e.g., 1s; Timing: ease (default), linear, ease-in, ease-out, etc. */
+            /* On the web, transitions are hardware-accelerated in modern browsers for better performance. */
+        }
+
+        /* Hover effect: General rule to apply on hover. */
+        /* Comments: :hover is a pseudo-class that applies styles when the mouse is over the element. */
+        /* On the web, this is handled by the browser's event system, triggering a repaint when hover state changes. */
+        .transform-box:hover {
+            background-color: lightgreen; /* Changes color on hover - this simulates "at a certain degree change color" by tying it to the hover state. */
+            /* Comments: For more precise "at certain degree" color change, you'd need JavaScript to monitor animation progress, but here we keep it CSS-only for simplicity. */
+        }
+
+        /* 2D Transform Examples */
+        /* Comments: 2D transforms operate on the X and Y axes (flat plane). The transform property applies one or more functions. */
+        /* Functions: rotate(angle), scale(x,y), skew(x-angle,y-angle), translate(x,y), matrix(a,b,c,d,e,f) for custom. */
+        /* Values: Angles in deg (degrees), rad (radians), turn (turns, e.g., 0.5turn = 180deg); Scales as numbers (1 = 100%, 2 = 200%); Distances in px, %, em, etc. */
+        /* On the web, transforms are applied in the order listed, and browsers use GPU acceleration for smooth rendering. */
+
+        /* Example 1: 2D Rotation on Hover */
+        /* Comments: rotate() function rotates the element around its center (transform-origin: center by default). */
+        /* Example: rotate(45deg) turns it 45 degrees clockwise. Negative values (e.g., -30deg) for counterclockwise. */
+        .rotate-2d:hover {
+            transform: rotate(45deg); /* Rotates to 45 degrees on hover. */
+            /* Comments: You can combine with other functions, e.g., transform: rotate(45deg) scale(1.2); */
+        }
+
+        /* Example 2: 2D Scale on Hover */
+        /* Comments: scale() enlarges or shrinks the element. scale(2) doubles size, scale(0.5) halves it. scale(x,y) for non-uniform. */
+        /* Example: scale(1.5, 1) stretches horizontally by 50% while keeping vertical size. */
+        .scale-2d:hover {
+            transform: scale(1.5); /* Scales up to 150% on hover. */
+        }
+
+        /* Example 3: 2D Skew on Hover */
+        /* Comments: skew() slants the element. skew(20deg) slants along X-axis, skew(20deg, 10deg) for both axes. */
+        /* Example: skew(-15deg) slants in the opposite direction. Useful for parallelogram effects. */
+        .skew-2d:hover {
+            transform: skew(20deg, 10deg); /* Skews on hover. */
+        }
+
+        /* Example 4: 2D Translate on Hover */
+        /* Comments: translate() moves the element. translate(50px, 30px) moves right 50px and down 30px. */
+        /* Example: translate(-20%, 0) moves left by 20% of its width. Better than margins for performance. */
+        .translate-2d:hover {
+            transform: translate(50px, 50px); /* Moves on hover. */
+        }
+
+        /* 3D Transform Examples */
+        /* Comments: 3D transforms add the Z-axis (depth). Requires perspective on parent for depth effect. */
+        /* Functions: rotateX(angle), rotateY(angle), rotateZ(angle), rotate3d(x,y,z,angle), scale3d(x,y,z), translate3d(x,y,z), matrix3d(...) for custom. */
+        /* Values: Similar to 2D, but with Z (e.g., translate3d(0,0,100px) pushes forward). Angles in deg, etc. */
+        /* On the web, 3D transforms use CSS 3D rendering, which can be GPU-accelerated, but older browsers may not support fully (e.g., IE <10). */
+        /* Preserve-3d: To make child elements respect 3D space, use transform-style: preserve-3d on parent. */
+
+        /* Example 1: 3D Rotation on X-axis on Hover */
+        /* Comments: rotateX() flips along horizontal axis, like a door opening top-to-bottom. */
+        /* Example: rotateX(180deg) flips completely upside down. Combine with backface-visibility: hidden for card flip effects. */
+        .rotate-x-3d:hover {
+            transform: rotateX(45deg); /* Rotates to 45 degrees on X-axis on hover. */
+        }
+
+        /* Example 2: 3D Rotation on Y-axis on Hover */
+        /* Comments: rotateY() flips along vertical axis, like a book page turning. */
+        /* Example: rotateY(-90deg) turns it sideways, potentially hiding it if perspective is set. */
+        .rotate-y-3d:hover {
+            transform: rotateY(45deg); /* Rotates to 45 degrees on Y-axis on hover. */
+        }
+
+        /* Example 3: 3D Rotation on Z-axis on Hover */
+        /* Comments: rotateZ() is like 2D rotate(), spinning in place with depth. */
+        /* Example: rotateZ(360deg) full spin. Useful for icons or loaders. */
+        .rotate-z-3d:hover {
+            transform: rotateZ(45deg); /* Rotates to 45 degrees on Z-axis on hover. */
+        }
+
+        /* Example 4: 3D Rotate3d (combined axes) on Hover */
+        /* Comments: rotate3d(x,y,z,angle) rotates around a custom axis vector. x,y,z define the axis (e.g., 1,1,0 for diagonal). */
+        /* Example: rotate3d(1,1,1,45deg) rotates around a 3D diagonal axis. */
+        .rotate-3d:hover {
+            transform: rotate3d(1, 1, 1, 45deg); /* Rotates on custom 3D axis on hover. */
+        }
+
+        /* Example 5: 3D Scale on Hover */
+        /* Comments: scale3d(x,y,z) scales in 3D space. z>1 pushes forward, z<1 pulls back. */
+        /* Example: scale3d(1,1,2) doubles depth, making it "pop out". */
+        .scale-3d:hover {
+            transform: scale3d(1.5, 1.5, 1.5); /* Scales up in 3D on hover. */
+        }
+
+        /* Example 6: 3D Translate on Hover */
+        /* Comments: translate3d(x,y,z) moves in 3D. Positive z moves towards viewer. */
+        /* Example: translate3d(0,0,50px) for a pop-out effect. */
+        .translate-3d:hover {
+            transform: translate3d(50px, 50px, 50px); /* Moves in 3D on hover. */
+        }
+    </style>
+</head>
+<body>
+    <!-- Main heading for the tutorial. -->
+    <!-- Comments: HTML structures the content. Headings like <h1> are semantic for accessibility and SEO. -->
+    <!-- On the web, search engines use headings to understand page hierarchy. -->
+    <h1>CSS 2D and 3D Transforms Tutorial with Hover Effects</h1>
+    <p>This page demonstrates various 2D and 3D CSS transforms. Hover over each box to see the effect. Color changes on hover to simulate "change at certain degree" (tied to hover state for simplicity).</p>
+    <p>Comments: All examples use CSS transitions for smooth animation. Experiment by changing values in the CSS!</p>
+
+    <!-- 2D Examples Section -->
+    <h2>2D Transforms Examples</h2>
+    <!-- Comments: 2D transforms are efficient and don't require perspective. Great for flat UI animations. -->
+
+    <!-- 2D Rotation Example -->
+    <div class="example-container">
+        <div class="transform-box rotate-2d"></div>
+    </div>
+    <p>Hover to rotate 45deg (2D). Comments: Try changing to rotate(90deg) for a quarter turn.</p>
+
+    <!-- 2D Scale Example -->
+    <div class="example-container">
+        <div class="transform-box scale-2d"></div>
+    </div>
+    <p>Hover to scale up (2D). Comments: Scale can be used for zoom effects on images or buttons.</p>
+
+    <!-- 2D Skew Example -->
+    <div class="example-container">
+        <div class="transform-box skew-2d"></div>
+    </div>
+    <p>Hover to skew (2D). Comments: Skew is less common but useful for dynamic shapes like ribbons.</p>
+
+    <!-- 2D Translate Example -->
+    <div class="example-container">
+        <div class="transform-box translate-2d"></div>
+    </div>
+    <p>Hover to translate (move) (2D). Comments: Translate is performant for sliding menus or modals.</p>
+
+    <!-- 3D Examples Section -->
+    <h2>3D Transforms Examples</h2>
+    <!-- Comments: 3D requires a parent with perspective for depth illusion. Test in different browsers for consistency. -->
+
+    <!-- 3D RotateX Example -->
+    <div class="example-container">
+        <div class="transform-box rotate-x-3d"></div>
+    </div>
+    <p>Hover to rotateX 45deg (3D). Comments: Like flipping a card vertically.</p>
+
+    <!-- 3D RotateY Example -->
+    <div class="example-container">
+        <div class="transform-box rotate-y-3d"></div>
+    </div>
+    <p>Hover to rotateY 45deg (3D). Comments: Common for carousel or gallery flips.</p>
+
+    <!-- 3D RotateZ Example -->
+    <div class="example-container">
+        <div class="transform-box rotate-z-3d"></div>
+    </div>
+    <p>Hover to rotateZ 45deg (3D). Comments: Similar to 2D rotate but with potential depth stacking.</p>
+
+    <!-- 3D Rotate3d Example -->
+    <div class="example-container">
+        <div class="transform-box rotate-3d"></div>
+    </div>
+    <p>Hover to rotate3d (3D). Comments: Custom axis for complex spins, like a cube rotating.</p>
+
+    <!-- 3D Scale3d Example -->
+    <div class="example-container">
+        <div class="transform-box scale-3d"></div>
+    </div>
+    <p>Hover to scale3d (3D). Comments: Adds depth scaling, useful for 3D models.</p>
+
+    <!-- 3D Translate3d Example -->
+    <div class="example-container">
+        <div class="transform-box translate-3d"></div>
+    </div>
+    <p>Hover to translate3d (3D). Comments: Moves in depth, creating parallax effects.</p>
+
+</body>
+</html>
