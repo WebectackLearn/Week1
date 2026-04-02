@@ -12,10 +12,10 @@
                 border: 2px solid black;
                 width: 500px;
                 position: center;
-                border-radius: 5px;
+                border-radius: 50px;
             
             }
-            div.Application form{
+            div.Application{
                 display: flexbox;
                 justify-content: center;
                 align-items: center;
@@ -30,11 +30,7 @@
                 position: center;
             }
 
-            input.notValid{
-                color: red !important;
-                border-bottom: 1px solid red !important;
-            }
-            
+    
             button{
                 background: darkgray;
                 padding: 10px 20px;
@@ -67,8 +63,4 @@ nav a{
     margin: 60px;
     font-size: larger;
     
-}
-.fa{
-    color: white;
-    font-size: 40px;
 }

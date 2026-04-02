@@ -2,11 +2,11 @@
 <html>
     <head>
 <link rel="stylesheet" href="CSS.css/form.css">
-<link rel="stylesheet" href="https://notifications.googleapis.com/email/redirect?t=AFG8qyWN_1dTEHzUTkqiiLVL6GCJbhc8gbUk6qGqq2EfWXDxZWOGAV1ycUDdBPpOaVqJiwNZje-h3VyOuLPO3raE2Oq4WG6S2M1p0NdmAI3XK_-vI_MEyXFOX_t-qpWruv2HVS2m3VkjpfWCJOPdXHjowwY5iBf7HSv1tyAnhDzenWg_JVjhJ6gSZc2HnBAxaTKuWyzsnYJkwTPl1L9wH0bNikCcFuxs1zYytHWHIEg2I0Feo__itjBlXoE8iUEWkfqu5Ow-nj-x-eYeK5iBMrf_xjI8-Xo9IfAa3CYTaSO_IhT5N6M_DDl8mbuu8oaJS3JhIEARu0z6mffJo1a-fEbNrv6qO_xn-4o6FdvtXMz_iCezSKEHGvBM2tvqQlnzuIudCzzRnHtabI7FckqSa0XH3WX-&r=eJwFwUEOgCAMBMC_eLcbD3rw4F9qwQgpYFyMPt-Zs_eLK2ChZop5e8LhekexVqBZP3jaiaPVPuob2UrEIrNMMBLqLiVVMXLYfhRFGpo&s=ALHZ2r70Qx6vdUqWbL88M-64cudv">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;>
     </head>
     <header>
         <div class="box1"> <nav>
-            <i class="fas fa-image">Collaborations</i>           | 
+            <i class="fas fa-computer">Collaborations</i>           | 
                   
                 <a href="Lesego profile.html">Home</a> |
                 <a href="About me.html">About me</a>   |
@@ -16,54 +16,48 @@
             
         </nav>
     </div>
-    <script defer src="validation.js"></script>
+
     </header>
     
     <body>
-        
-        <div class="Collaboration form">
-            <form action="https://mail.google.com/&quot; method="post">
-                <h2>Collaboration form</h2>
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name"><br>
+       <div class="Application">
+       
+        <form action="https://mail.google.com/&quot; method="post">
+             <h2>Application Form</h2>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name"><br><br>
 
-                <label for="surname">Surname</label>
-                <input type="text" id="surname" name="surnmae"><br>
+            <label for="email">Email:</label>
+            <input type="email" id="text" name="email"><br><br>
 
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email"><br>
+            <label for="phone">Phone</label>
+            <input type="phone" id="text" name="phone"><br><br>
 
-                <label for="phone">Phone</label>
-                <input type="phone" id="phone" name="phone"><br>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="4" cols="50"></textarea><br><br>
 
-                <label for="message">Description</label><br>
-                <textarea id="message" name="message" rows="2" cols="5"></textarea><br>
-
-                <button type="submit">Submit</button>
-                
-
-            </form>
+          <button type="submit">Submit</button>
+        </form>
         </div>
-        <Script>
-            //making the send button alert the user that their application has been submitted to email address of lesegomashegwane1@gmail.com
-            document.querySelector('button').addEventListerner( 'click', function(event) {
-                event.preventDefault(); 
-                alert('Yor Application has been submitted! We will contact you soon!');
 
-                const name = document.getElementById('name').value;
-                const surname = document.getElementById('surname').value;
-                const email = document.getElementById('email').value;
-                const phone = document.getElementById('phone').value;
-                const message = document.getElementById('message').value;
-
-                const body = `Name: ${encodeURIComponent(name)}%0ASurname: ${encodeURIComponent(surname)}%0AEmail: ${encodeURIComponent(email)}%0APhone: ${encodeURIComponent(phone)}%0AMessage: ${encodeURIComponent(message)}`;
-                const mailtoLink = `lesegomashegwane1@gmail.com?subject=Application%20form&body=${body}`;
-
-                window.location.href = mailtoLink;
-
-            })
-        </Script>
-
-        <script src="Script.js/validation.js"></script>
+        <script>
+//make the send button alert the user that their form has been submitted and send to email address of kabelosamkelo19@gmail.com
+document.querySelector('button').addEventListener('click', function(event) {
+    event.preventDefault(); // Prevent the default form submission behavior
+    alert('Thank you for your interest in collaborating! We will reach out!');
+ 
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+ 
+    const body = `Name: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0APhone: ${encodeURIComponent(phone)}%0AMessage: ${encodeURIComponent(message)}`;
+    const mailtoLink = `lesegomashegwane1@gmail.com?subject=Application%20Form&body=${body}`;
+ 
+    window.location.href = mailtoLink;
+});
+        </script>   
+        
+    <script src="Script.js/validation.js"></script>
     </body>
 </html>
